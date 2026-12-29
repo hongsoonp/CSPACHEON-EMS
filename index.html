@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>청송파천우체국 해외 합포장·배송대행 이용방법</title>
-    <!-- Tailwind CSS 로드 -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 폰트: Pretendard -->
+    <!-- Pretendard Font CDN -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <!-- 아이콘: Font Awesome 6.5.1 -->
+    <!-- Font Awesome 6.5.1 CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
@@ -21,8 +21,8 @@
                         postRed: '#D62828',
                         postRedLight: '#E63946',
                         postNavy: '#1D3557',
-                        postNavyLight: '#2A4B7C',
-                        postBg: '#FBFAFC',
+                        postNavyLight: '#2A487C',
+                        postBg: '#F8FAFC',
                     }
                 }
             }
@@ -32,7 +32,12 @@
         html {
             scroll-behavior: smooth;
         }
-        /* 아코디언 부드러운 전환 효과 */
+        /* 히어로 영역 은은한 도트 패턴 */
+        .hero-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* FAQ 아코디언 부드러운 전환 효과 */
         .faq-content {
             max-height: 0;
             overflow: hidden;
@@ -49,13 +54,13 @@
         .faq-icon {
             transition: transform 0.3s ease;
         }
-        /* 스텝 카드 활성화 스타일 */
+        /* 스텝 카드 활성화 강조 */
         .step-card {
             transition: all 0.25s ease;
         }
         .step-card.active {
             border-color: #D62828;
-            box-shadow: 0 10px 25px -5px rgba(214, 40, 40, 0.12), 0 8px 10px -6px rgba(214, 40, 40, 0.08);
+            box-shadow: 0 10px 25px -5px rgba(214, 40, 40, 0.10), 0 8px 10px -6px rgba(214, 40, 40, 0.06);
         }
     </style>
 </head>
@@ -74,10 +79,10 @@
                 </div>
             </a>
             <nav class="hidden sm:flex items-center gap-6 text-sm font-semibold text-slate-600">
-                <a href="#advantages" class="hover:text-postRed transition-colors">서비스 장점</a>
-                <a href="#steps" class="hover:text-postRed transition-colors">5단계 절차</a>
+                <a href="#advantages" class="hover:text-postRed transition-colors">핵심 장점</a>
+                <a href="#steps" class="hover:text-postRed transition-colors">이용 절차</a>
                 <a href="#notice" class="hover:text-postRed transition-colors">주의사항</a>
-                <a href="#faq" class="hover:text-postRed transition-colors">자주 묻는 질문</a>
+                <a href="#faq" class="hover:text-postRed transition-colors">FAQ</a>
                 <a href="#contact" class="px-4 py-2 rounded-full bg-postNavy text-white hover:bg-postNavyLight transition-colors">문의하기</a>
             </nav>
             <a href="#contact" class="sm:hidden px-3.5 py-1.5 rounded-full bg-postNavy text-white text-xs font-semibold">
@@ -86,42 +91,89 @@
         </div>
     </header>
 
-    <!-- 1. 히어로(상단 배너) -->
+    <!-- 1. 히어로 섹션 -->
     <section id="top" class="relative overflow-hidden bg-gradient-to-br from-postNavy via-postNavyLight to-postNavy text-white">
+        <div class="hero-pattern absolute inset-0 pointer-events-none"></div>
         <div class="absolute -top-24 -right-24 w-72 h-72 bg-postRed/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-medium text-red-100 mb-6">
-                <i class="fa-solid fa-shield-halved text-postRedLight"></i>
-                <span>보관료 · 합포장 수수료 0원</span>
+            <!-- 공식 안내 배지 -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-semibold text-red-100 mb-6">
+                <i class="fa-solid fa-certificate text-red-300"></i>
+                <span>청송파천우체국 공식 안내</span>
             </div>
-            
-            <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-snug tracking-tight mb-4">
-                청송파천우체국<br class="sm:hidden"> 해외 합포장·배송대행 <span class="text-red-300">이용방법</span>
+
+            <!-- 메인 타이틀 & 서브타이틀 -->
+            <h1 class="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-snug tracking-tight mb-4">
+                해외 합포장·배송대행 이용방법
             </h1>
-            
             <p class="text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed mb-9">
-                보관료·합포장 수수료 0원! 우체국장이 직접 꼼꼼하게 검수하고 안전하게 포장해 발송해 드립니다.
+                보관료·합포장 수수료 0원! 한국 쇼핑몰 물품을 안전하게 모아 보내드립니다.
             </p>
 
-            <!-- 중앙 정렬된 넉넉한 버튼 2개 -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://naver.me/FxF6gsI0" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-w-[200px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-postRed hover:bg-postRedLight text-white font-bold text-base shadow-lg shadow-red-900/30 transition-all">
-                    <i class="fa-regular fa-file-lines"></i>
+            <!-- 중앙 정렬된 큰 CTA 버튼 2개 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                <a href="https://naver.me/FxF6gsI0" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto sm:min-w-[210px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-postNavy font-bold text-base shadow-lg transition-all">
+                    <i class="fa-regular fa-file-lines text-postRed text-lg"></i>
                     <span>신청서 작성하기</span>
                 </a>
-                <a href="http://pf.kakao.com/_AcmxoG/chat" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-w-[200px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] font-bold text-base shadow-md transition-all">
-                    <i class="fa-solid fa-comment"></i>
+                <a href="http://pf.kakao.com/_AcmxoG/chat" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto sm:min-w-[210px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] font-bold text-base shadow-lg transition-all">
+                    <i class="fa-solid fa-comment text-lg"></i>
                     <span>카카오톡 상담 연결</span>
                 </a>
+            </div>
+
+            <!-- 한눈에 보는 5단계 미니 아이콘 바 -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 sm:p-5 max-w-4xl mx-auto">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-2 items-center">
+                    <!-- 1 -->
+                    <div class="relative flex flex-col items-center p-2.5 rounded-xl bg-white/5 sm:bg-transparent">
+                        <div class="w-10 h-10 rounded-full bg-postRed text-white flex items-center justify-center text-sm shadow mb-2">
+                            <i class="fa-solid fa-address-card"></i>
+                        </div>
+                        <span class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap">1. 사서함 발급</span>
+                        <i class="hidden sm:block fa-solid fa-chevron-right text-white/40 text-xs absolute -right-1.5 top-6"></i>
+                    </div>
+                    <!-- 2 -->
+                    <div class="relative flex flex-col items-center p-2.5 rounded-xl bg-white/5 sm:bg-transparent">
+                        <div class="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center text-sm border border-white/20 mb-2">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </div>
+                        <span class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap">2. 신청서 작성</span>
+                        <i class="hidden sm:block fa-solid fa-chevron-right text-white/40 text-xs absolute -right-1.5 top-6"></i>
+                    </div>
+                    <!-- 3 -->
+                    <div class="relative flex flex-col items-center p-2.5 rounded-xl bg-white/5 sm:bg-transparent">
+                        <div class="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center text-sm border border-white/20 mb-2">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <span class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap">3. 합포장·에어캡</span>
+                        <i class="hidden sm:block fa-solid fa-chevron-right text-white/40 text-xs absolute -right-1.5 top-6"></i>
+                    </div>
+                    <!-- 4 -->
+                    <div class="relative flex flex-col items-center p-2.5 rounded-xl bg-white/5 sm:bg-transparent">
+                        <div class="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center text-sm border border-white/20 mb-2">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <span class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap">4. 무게·요금확인</span>
+                        <i class="hidden sm:block fa-solid fa-chevron-right text-white/40 text-xs absolute -right-1.5 top-6"></i>
+                    </div>
+                    <!-- 5 -->
+                    <div class="col-span-2 sm:col-span-1 flex flex-col items-center p-2.5 rounded-xl bg-white/5 sm:bg-transparent">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm shadow mb-2">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <span class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap">5. 해외 발송</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
 
-        <!-- 2. 핵심 장점 섹션 (2x2 그리드, 4개 카드) -->
+        <!-- 2. 핵심 장점 섹션 (2x2 그리드) -->
         <section id="advantages" class="scroll-mt-24">
             <div class="text-center mb-8 sm:mb-10">
                 <span class="text-xs font-bold tracking-wider text-postRed uppercase">WHY PACHEON POST</span>
@@ -129,7 +181,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                <!-- 카드 1: 수수료 0원 -->
+                <!-- 1. 수수료 0원 -->
                 <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
                     <div class="w-12 h-12 rounded-xl bg-red-50 text-postRed flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-hand-holding-heart"></i>
@@ -140,9 +192,20 @@
                     </p>
                 </div>
 
-                <!-- 카드 2: 도착 사진 안내 -->
+                <!-- 2. 깔끔한 합포장·에어캡 안전포장 -->
                 <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-postNavy flex items-center justify-center text-xl mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-postNavy mb-2">깔끔한 합포장·에어캡 안전포장</h3>
+                    <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                        파손 위험이 있는 물품은 에어캡으로 꼼꼼하게 감싸고, 여러 상자를 흔들림 없이 한 박스로 안전하게 합포장합니다.
+                    </p>
+                </div>
+
+                <!-- 3. 도착 사진 안내 -->
+                <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-camera"></i>
                     </div>
                     <h3 class="text-lg font-extrabold text-postNavy mb-2">도착 사진 안내</h3>
@@ -151,42 +214,32 @@
                     </p>
                 </div>
 
-                <!-- 카드 3: 부피 무게 절감 -->
+                <!-- 4. 부피 무게 절감 -->
                 <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
                     <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-boxes-packing"></i>
+                        <i class="fa-solid fa-boxes-stacked"></i>
                     </div>
                     <h3 class="text-lg font-extrabold text-postNavy mb-2">부피 무게 절감</h3>
                     <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                         불필요한 겉박스나 과도한 완충재를 깔끔하게 정리하고 알맞은 크기로 포장해 배송비 부담을 덜어드립니다.
                     </p>
                 </div>
-
-                <!-- 카드 4: 깔끔한 합포장·에어캡 안전포장 -->
-                <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-box-archive"></i>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-postNavy mb-2">깔끔한 합포장·에어캡 안전포장</h3>
-                    <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                        파손 위험이 있는 물품도 에어캡으로 꼼꼼하게 감싸 안전하고 깔끔하게 한 박스로 합포장합니다.
-                    </p>
-                </div>
             </div>
         </section>
 
-        <!-- 3. 이용 절차 (STEP 1 ~ STEP 5) -->
+        <!-- 3. 5단계 이용 절차 섹션 -->
         <section id="steps" class="scroll-mt-24">
             <div class="text-center mb-8 sm:mb-12">
                 <span class="text-xs font-bold tracking-wider text-postRed uppercase">Step by Step</span>
-                <h2 class="text-xl sm:text-3xl font-extrabold text-postNavy mt-1">한눈에 보는 5단계 이용 절차</h2>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-postNavy mt-1">한눈에 보는 이용 절차</h2>
                 <p class="text-sm text-slate-500 mt-2">각 단계를 클릭하면 강조해서 보실 수 있습니다.</p>
             </div>
 
             <div class="relative space-y-5">
+                <!-- 세로 연결선 (데스크톱) -->
                 <div class="hidden sm:block absolute left-[27px] top-8 bottom-8 w-0.5 bg-slate-200 -z-10"></div>
 
-                <!-- STEP 1 -->
+                <!-- STEP 01 -->
                 <article class="step-card active bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-7 cursor-pointer" onclick="highlightStep(this)">
                     <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
                         <div class="flex items-center gap-3 sm:flex-col sm:items-center shrink-0">
@@ -199,42 +252,41 @@
                         <div class="flex-1">
                             <h3 class="text-lg sm:text-xl font-extrabold text-postNavy mb-2">카카오톡 상담 및 전용 사서함 코드 발급</h3>
                             <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-                                고객님 전용 사서함 코드를 발급받아 쇼핑몰 배송지에 입력합니다.
+                                고객님 전용 사서함 코드를 발급받아 쇼핑몰 배송지에 입력합니다. (반드시 상담 후 본인 전용 사서함번호를 발급받아 입력해 주세요.)
                             </p>
-                            <!-- 안내 박스 (예시, 복사 버튼 없음) -->
+
+                            <!-- 배송지 입력 안내 박스 -->
                             <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200 mb-4 space-y-3 text-sm sm:text-base text-slate-700">
-                                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
-                                    <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-postNavy">
-                                        <i class="fa-regular fa-clipboard text-postRed"></i>
-                                        배송지 입력 안내
-                                    </span>
-                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-postRed">[예시]</span>
-                                </div>
-                                <p class="text-xs sm:text-sm font-bold text-red-700 bg-red-50 border border-red-200/80 rounded-lg px-3 py-2 leading-relaxed">
-                                    반드시 상담 후 본인 전용 사서함번호를 발급받아 입력해 주세요!
-                                </p>
-                                <div>
-                                    <div class="font-bold text-postNavy mb-1">🏠 물품 보내실 주소</div>
-                                    <div class="leading-relaxed">
-                                        경상북도 청송군 파천면 청송로 5532,<br class="sm:hidden">
-                                        파천우체국 <strong class="text-postRed">[ AB12 ]</strong> <span class="text-xs sm:text-sm font-semibold text-postRed">(예시)</span>
+                                <div class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-location-dot text-postRed mt-1 shrink-0 w-4 text-center"></i>
+                                    <div>
+                                        <span class="font-bold text-postNavy">물품 보내실 주소:</span>
+                                        <span class="ml-1">경상북도 청송군 파천면 청송로 5532, 파천우체국 <strong class="text-postRed">[ AB12 ] (예시)</strong></span>
+                                        <p class="text-xs sm:text-[13px] text-slate-500 mt-1">
+                                            ※ AB12는 예시 코드입니다. 상담 후 본인 전용 번호를 발급받아 입력해 주세요.
+                                        </p>
                                     </div>
                                 </div>
-                                <div>
-                                    <div class="font-bold text-postNavy mb-1">📞 전화번호</div>
-                                    <div class="leading-relaxed">
-                                        010-5020-5655 <span class="text-xs sm:text-sm text-slate-500">(본인 번호도 무관)</span>
+                                <div class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-phone text-postNavy mt-1 shrink-0 w-4 text-center"></i>
+                                    <div>
+                                        <span class="font-bold text-postNavy">전화번호:</span>
+                                        <span class="ml-1">010-5020-5655 <span class="text-xs sm:text-sm text-slate-500">(본인 번호도 무관)</span></span>
                                     </div>
                                 </div>
-                                <div>
-                                    <div class="font-bold text-postNavy mb-1">👤 받는 사람 예시</div>
-                                    <div>고객님성함 (국가명)</div>
+                                <div class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-user text-postNavy mt-1 shrink-0 w-4 text-center"></i>
+                                    <div>
+                                        <span class="font-bold text-postNavy">받는 사람 예시:</span>
+                                        <span class="ml-1">고객님성함 (국가명)</span>
+                                    </div>
                                 </div>
-                                <div class="pt-2 border-t border-slate-200 text-xs sm:text-sm font-bold text-postRed">
+                                <div class="pt-2.5 border-t border-slate-200 text-xs sm:text-sm font-bold text-postRed">
                                     **사서함번호는 주소에 부탁드려요!!
                                 </div>
                             </div>
-                            <a href="http://pf.kakao.com/_AcmxoG/chat" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-postNavy hover:bg-postNavyLight text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
+
+                            <a href="http://pf.kakao.com/_AcmxoG/chat" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-postNavy hover:bg-postNavyLight text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
                                 <i class="fa-solid fa-comment"></i>
                                 <span>전용 사서함번호 안내받기</span>
                             </a>
@@ -242,22 +294,21 @@
                     </div>
                 </article>
 
-                <!-- STEP 2 -->
+                <!-- STEP 02 -->
                 <article class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-7 cursor-pointer" onclick="highlightStep(this)">
                     <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
                         <div class="flex items-center gap-3 shrink-0">
-                            <div class="w-14 h-14 rounded-2xl bg-postNavy text-white flex flex-col items-center justify-center shadow-sm">
-                                <span class="text-[10px] font-bold tracking-wider opacity-80">STEP</span>
+                            <div class="w-14 h-14 rounded-2xl bg-postRed text-white flex flex-col items-center justify-center shadow-sm">
+                                <span class="text-[10px] font-bold tracking-wider opacity-90">STEP</span>
                                 <span class="text-xl font-extrabold leading-none">02</span>
                             </div>
                         </div>
                         <div class="flex-1">
-                            <h3 class="text-lg sm:text-xl font-extrabold text-postNavy mb-2">신청서 작성 (주소 정보 등록)</h3>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-postNavy mb-2">신청서 작성 (최초 1회)</h3>
                             <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-                                <strong>최초 1회만 작성하시면 됩니다.</strong> <span class="text-slate-500 text-sm">(※ 주소 정보가 변경된 경우 새로 작성하거나 수정이 필요합니다.)</span><br>
-                                물품 목록과 가격은 신청서 작성 후 카카오톡으로 편하게 전달해 주세요.
+                                해외로 받으실 주소와 연락처 정보를 최초 1회만 등록해 주세요. 주소 정보가 변경된 경우에는 새로 작성하거나 수정이 필요합니다. 물품 목록과 가격은 신청서 작성 후 카카오톡으로 편하게 전달해 주셔도 됩니다.
                             </p>
-                            <a href="https://naver.me/FxF6gsI0" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-postRed hover:bg-postRedLight text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
+                            <a href="https://naver.me/FxF6gsI0" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-postRed hover:bg-postRedLight text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
                                 <i class="fa-regular fa-file-lines"></i>
                                 <span>신청서 작성하기</span>
                             </a>
@@ -265,40 +316,39 @@
                     </div>
                 </article>
 
-                <!-- STEP 3 -->
+                <!-- STEP 03 -->
                 <article class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-7 cursor-pointer" onclick="highlightStep(this)">
                     <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
                         <div class="flex items-center gap-3 shrink-0">
-                            <div class="w-14 h-14 rounded-2xl bg-postNavy text-white flex flex-col items-center justify-center shadow-sm">
-                                <span class="text-[10px] font-bold tracking-wider opacity-80">STEP</span>
+                            <div class="w-14 h-14 rounded-2xl bg-postRed text-white flex flex-col items-center justify-center shadow-sm">
+                                <span class="text-[10px] font-bold tracking-wider opacity-90">STEP</span>
                                 <span class="text-xl font-extrabold leading-none">03</span>
                             </div>
                         </div>
                         <div class="flex-1">
-                            <h3 class="text-lg sm:text-xl font-extrabold text-postNavy mb-2">물품 입고 확인 및 합포장</h3>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-postNavy mb-2">물품 입고 확인 및 합포장·에어캡 안전포장</h3>
                             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                                물품이 도착할 때마다 사진으로 확인시켜 드립니다.<br>
-                                모든 물품이 모이면 요청하신 대로 <strong>에어캡 안전포장</strong>과 함께 한 박스로 깔끔하게 합포장합니다. 불필요한 종이 포장재나 가격표 정리가 필요하시면 미리 말씀해 주세요.
+                                물품이 파천우체국에 도착할 때마다 도착 사진을 카카오톡으로 안내해 드립니다. 모든 물품이 모이면 요청하신 대로 에어캡으로 꼼꼼하게 안전포장해 한 박스로 합포장합니다.
                             </p>
                         </div>
                     </div>
                 </article>
 
-                <!-- STEP 4 -->
+                <!-- STEP 04 -->
                 <article class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-7 cursor-pointer" onclick="highlightStep(this)">
                     <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
                         <div class="flex items-center gap-3 shrink-0">
-                            <div class="w-14 h-14 rounded-2xl bg-postNavy text-white flex flex-col items-center justify-center shadow-sm">
-                                <span class="text-[10px] font-bold tracking-wider opacity-80">STEP</span>
+                            <div class="w-14 h-14 rounded-2xl bg-postRed text-white flex flex-col items-center justify-center shadow-sm">
+                                <span class="text-[10px] font-bold tracking-wider opacity-90">STEP</span>
                                 <span class="text-xl font-extrabold leading-none">04</span>
                             </div>
                         </div>
                         <div class="flex-1">
                             <h3 class="text-lg sm:text-xl font-extrabold text-postNavy mb-2">무게 측정 및 배송비 결제</h3>
                             <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-                                합포장이 끝난 박스의 최종 무게를 측정해 <strong>EMS 또는 EMS 프리미엄(FedEx)</strong> 기준으로 정확한 배송비를 안내해 드립니다.
+                                합포장이 끝난 박스의 최종 무게를 측정해 EMS 또는 EMS 프리미엄(FedEx) 기준의 정확한 배송비를 안내해 드립니다. 결제 완료 후 즉시 발송을 준비합니다.
                             </p>
-                            <a href="https://hongsoonp.github.io/ems-calc/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-postNavy hover:bg-postNavyLight text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
+                            <a href="https://hongsoonp.github.io/ems-calc/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border-2 border-postNavy text-postNavy hover:bg-postNavy hover:text-white text-xs sm:text-sm font-bold transition-colors">
                                 <i class="fa-solid fa-calculator"></i>
                                 <span>EMS 요금계산기 바로가기</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
@@ -307,19 +357,19 @@
                     </div>
                 </article>
 
-                <!-- STEP 5 -->
+                <!-- STEP 05 -->
                 <article class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-7 cursor-pointer" onclick="highlightStep(this)">
                     <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
                         <div class="flex items-center gap-3 shrink-0">
-                            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex flex-col items-center justify-center shadow-sm">
+                            <div class="w-14 h-14 rounded-2xl bg-postRed text-white flex flex-col items-center justify-center shadow-sm">
                                 <span class="text-[10px] font-bold tracking-wider opacity-90">STEP</span>
                                 <span class="text-xl font-extrabold leading-none">05</span>
                             </div>
                         </div>
                         <div class="flex-1">
-                            <h3 class="text-lg sm:text-xl font-extrabold text-postNavy mb-2">해외 발송 및 송장번호 안내</h3>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-postNavy mb-2">해외 발송 및 운송장 번호 안내</h3>
                             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                                발송 완료 후 <strong>운송장(트래킹) 번호</strong>를 카카오톡으로 보내드리며, 수령하실 때까지 배송 현황을 함께 챙겨드립니다.
+                                발송 완료 후 운송장(트래킹) 번호를 카카오톡으로 보내드리며, 고객님께 안전하게 수령될 때까지 배송 현황을 함께 챙겨드립니다.
                             </p>
                         </div>
                     </div>
@@ -327,7 +377,7 @@
             </div>
         </section>
 
-        <!-- 4. 이용 전 주의사항 (금지·제한 품목) - 2열 그리드 카드 -->
+        <!-- 4. 이용 전 주의사항 (금지·제한 품목) -->
         <section id="notice" class="scroll-mt-24">
             <div class="bg-[#FFFBEB] rounded-2xl border border-amber-200 p-6 sm:p-8 shadow-sm">
                 <div class="flex items-start gap-3.5 mb-6">
@@ -337,7 +387,7 @@
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">이용 전 주의사항 (금지·제한 품목)</h2>
                         <p class="text-sm text-slate-600 mt-1">
-                            아래 품목들은 항공·통관 규정에 따라 발송이 금지되거나 별도 절차가 필요합니다. 애매한 물품은 <strong>주문 전 카카오톡으로 먼저 문의</strong>해 주세요.
+                            항공·통관 규정에 따라 발송이 금지되거나 별도 절차가 필요한 품목입니다. 주문 전 카카오톡으로 먼저 확인해 주세요.
                         </p>
                     </div>
                 </div>
@@ -349,10 +399,10 @@
                             <div class="w-10 h-10 rounded-lg bg-red-50 text-postRed flex items-center justify-center text-lg">
                                 <i class="fa-solid fa-bottle-droplet"></i>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full bg-postRed text-white text-[11px] font-bold">발송 금지</span>
+                            <span class="px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold">발송 금지</span>
                         </div>
                         <h3 class="text-base font-extrabold text-slate-900 mb-1">고함량 에탄올·향수·디퓨저</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">항공 위험물로 발송 금지.</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">항공 위험물로 발송이 금지됩니다.</p>
                     </div>
 
                     <!-- 2. 철제 스프레이 -->
@@ -361,23 +411,22 @@
                             <div class="w-10 h-10 rounded-lg bg-red-50 text-postRed flex items-center justify-center text-lg">
                                 <i class="fa-solid fa-spray-can-sparkles"></i>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full bg-postRed text-white text-[11px] font-bold">발송 금지</span>
+                            <span class="px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold">발송 금지</span>
                         </div>
                         <h3 class="text-base font-extrabold text-slate-900 mb-1">철제 스프레이</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">가압·인화성 용기로 발송 금지.</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">가압·인화성 용기로 발송이 금지됩니다.</p>
                     </div>
 
                     <!-- 3. 배터리·건전지·무선전자기기 -->
-                    <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-                        <div class="flex items-center gap-2 mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-postNavy flex items-center justify-center text-lg">
+                    <div class="bg-white rounded-xl p-5 border border-blue-200/80 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
                                 <i class="fa-solid fa-battery-half"></i>
                             </div>
+                            <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold">EMS 프리미엄 전용</span>
                         </div>
                         <h3 class="text-base font-extrabold text-slate-900 mb-1">배터리·건전지·무선전자기기</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            일반 EMS 발송 불가, <strong>EMS 프리미엄(FedEx)</strong>으로만 발송 가능.
-                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed">일반 EMS 발송 불가, EMS 프리미엄(FedEx)으로만 발송 가능.</p>
                         <p class="text-xs sm:text-[13px] font-bold text-postRed mt-2 leading-relaxed">
                             ※ EMS 프리미엄은 식품 배송이 금지되어 있어 식품과 함께 합포장할 수 없습니다.
                         </p>
@@ -385,50 +434,51 @@
 
                     <!-- 4. 의약품 -->
                     <div class="bg-white rounded-xl p-5 border border-amber-200/80 shadow-sm">
-                        <div class="flex items-center gap-2 mb-3">
+                        <div class="flex items-center justify-between gap-2 mb-3">
                             <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
                                 <i class="fa-solid fa-pills"></i>
                             </div>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-[11px] font-bold">제한·확인</span>
                         </div>
                         <h3 class="text-base font-extrabold text-slate-900 mb-1">의약품</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">일반의약품·처방약 제한.</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">일반의약품·처방약 발송 제한.</p>
                         <p class="text-xs sm:text-[13px] font-bold text-emerald-600 mt-2">
                             ※ 영양제는 발송 가능
                         </p>
                     </div>
 
                     <!-- 5. 식품류 (통관 제한) -->
-                    <div class="bg-white rounded-xl p-5 border border-amber-200/80 shadow-sm">
-                        <div class="flex items-center gap-2 mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                    <div class="bg-white rounded-xl p-5 border border-orange-200/80 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-lg">
                                 <i class="fa-solid fa-bowl-food"></i>
                             </div>
+                            <span class="px-2.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold">통관 제한</span>
                         </div>
                         <h3 class="text-base font-extrabold text-slate-900 mb-1">식품류 (통관 제한)</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">가공되지 않은 육류, 어패류, 씨앗류, 생과일·채소 등</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">가공되지 않은 육류, 어패류, 씨앗류, 생과일·채소 등 국가별 검역·통관 제한 품목</p>
                     </div>
 
-                    <!-- 6. 냉장·냉동식품 (사전 상담 필요) -->
-                    <div class="bg-white rounded-xl p-5 border border-sky-200 shadow-sm">
-                        <div class="flex items-center gap-2 mb-3">
+                    <!-- 6. 냉장·냉동식품 -->
+                    <div class="bg-white rounded-xl p-5 border border-sky-200/80 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-3">
                             <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-lg">
                                 <i class="fa-regular fa-snowflake"></i>
                             </div>
+                            <span class="px-2.5 py-1 rounded-full bg-sky-500 text-white text-[11px] font-bold">사전 상담 필요</span>
                         </div>
-                        <h3 class="text-base font-extrabold text-slate-900 mb-1">냉장·냉동식품 (사전 상담 필요)</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            우체국 내 별도 냉장·냉동 보관시설이 없어 변질 가능성이 있으니 주문 전 꼭 먼저 상담해 주세요.
-                        </p>
+                        <h3 class="text-base font-extrabold text-slate-900 mb-1">냉장·냉동식품</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">우체국 내 별도 냉장·냉동 보관시설이 없어 보관 및 배송 중 변질 가능성이 있으니 주문 전 꼭 먼저 상담해 주세요.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. 자주 묻는 질문 (FAQ 아코디언 9개) -->
+        <!-- 5. 자주 묻는 질문 (FAQ 아코디언) -->
         <section id="faq" class="scroll-mt-24">
             <div class="text-center mb-8 sm:mb-10">
                 <span class="text-xs font-bold tracking-wider text-postRed uppercase">FAQ</span>
-                <h2 class="text-xl sm:text-3xl font-extrabold text-postNavy mt-1">자주 묻는 질문</h2>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-postNavy mt-1">자주 묻는 질문 (FAQ)</h2>
             </div>
 
             <div class="space-y-3 max-w-3xl mx-auto">
@@ -436,13 +486,13 @@
                 <div class="faq-item active bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q1.</span>사서함 번호는 계속 같은 걸 쓰나요?
+                            <span class="text-postRed mr-1.5">Q.</span>사서함 번호는 매번 새로 발급받아야 하나요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            네, 최초 상담을 통해 본인 전용 사서함 번호를 한 번 발급받으시면 변경 없이 <strong>영구적으로 사용</strong>하실 수 있습니다. (단, 예시 코드인 AB12가 아닌 발급받으신 고유 코드를 입력해 주세요.)
+                            아니요. 최초 상담 시 발급받은 전용 사서함 코드는 고객님 전용으로 영구적으로 사용하실 수 있습니다.
                         </div>
                     </div>
                 </div>
@@ -451,13 +501,13 @@
                 <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q2.</span>보관료나 합포장 수수료가 정말 무료인가요?
+                            <span class="text-postRed mr-1.5">Q.</span>합포장·보관 수수료나 에어캡 포장 비용이 있나요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            네, 청송파천우체국에서는 물품 보관료, 합포장 수수료, 기본 검수 및 택 제거 비용을 전혀 받지 않습니다(<strong>0원</strong>). 실제 해외배송비와 박스 비용만 부담하시면 됩니다.
+                            물품 보관료, 합포장 수수료, 기본 검수, 에어캡 안전포장 및 가격표·택 제거 비용 모두 0원입니다.
                         </div>
                     </div>
                 </div>
@@ -466,13 +516,13 @@
                 <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q3.</span>에어캡 안전포장이나 겉박스·택 제거도 가능한가요?
+                            <span class="text-postRed mr-1.5">Q.</span>신청서는 매번 주문할 때마다 작성해야 하나요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            네, 꼼꼼하게 지원해 드립니다. 파손 위험이 있는 물품은 에어캡으로 안전하게 감싸 포장해 드리며, 요청해 주시면 불필요한 겉박스와 가격표(택)를 정리해 부피 무게를 줄여드립니다.
+                            최초 1회만 작성하시면 됩니다. 다만 해외로 받으실 주소나 연락처 정보가 변경된 경우에는 새로 작성하거나 수정을 요청해 주세요.
                         </div>
                     </div>
                 </div>
@@ -481,13 +531,13 @@
                 <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q4.</span>주소가 바뀌면 신청서를 다시 써야 하나요?
+                            <span class="text-postRed mr-1.5">Q.</span>물품이 도착했는지 어떻게 확인하나요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            신청서는 <strong>최초 1회 작성</strong>이 원칙입니다. 다만 수령하실 해외 주소나 연락처 등 주소 정보가 변경된 경우에는 꼭 <strong>새로 작성하시거나 수정</strong>해 주셔야 합니다.
+                            택배가 파천우체국에 도착할 때마다 직접 확인하고 사진을 찍어 카카오톡으로 안내해 드립니다.
                         </div>
                     </div>
                 </div>
@@ -496,13 +546,13 @@
                 <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q5.</span>배터리나 무선전자기기는 어떻게 보내나요?
+                            <span class="text-postRed mr-1.5">Q.</span>배터리나 무선전자기기는 어떻게 보내나요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            일반 EMS로는 발송이 불가하며 <strong>EMS 프리미엄(FedEx)</strong>으로만 발송 가능합니다. 단, EMS 프리미엄은 <strong>식품 배송이 금지</strong>되어 있어 식품과 함께 합포장할 수 없으니 분리해서 문의해 주세요.
+                            일반 EMS로는 발송이 어렵고 EMS 프리미엄(FedEx)으로만 발송할 수 있습니다. 다만 EMS 프리미엄은 식품 배송이 금지되어 있어, 식품과 함께 합포장하지 마시고 분리해서 문의해 주세요.
                         </div>
                     </div>
                 </div>
@@ -511,13 +561,13 @@
                 <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q6.</span>냉장·냉동식품도 보낼 수 있나요?
+                            <span class="text-postRed mr-1.5">Q.</span>냉장·냉동식품도 보낼 수 있나요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            우체국 내 별도 냉장·냉동 보관시설이 없어 보관 및 배송 중 <strong>변질 우려</strong>가 있습니다. 구매·발송 전 반드시 카카오톡으로 <strong>사전 상담</strong>을 받아주세요.
+                            우체국 내 별도 냉장·냉동 보관시설이 없어 변질 가능성이 있습니다. 구매·발송 전 카카오톡으로 먼저 상담해 주세요.
                         </div>
                     </div>
                 </div>
@@ -526,13 +576,13 @@
                 <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q7.</span>영양제는 보낼 수 있나요?
+                            <span class="text-postRed mr-1.5">Q.</span>영양제나 건강기능식품은 발송 가능한가요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            일반의약품이나 처방약은 발송이 제한되지만, <strong>영양제는 발송 가능합니다.</strong> 다만 국가별 통관 기준이 다를 수 있으니 주문 전 문의해 주시면 더 정확하게 안내해 드립니다.
+                            일반적인 영양제는 발송 가능합니다. 다만 일반의약품·처방약은 발송이 제한되며, 국가별 통관 규정이 다르므로 애매한 제품은 미리 문의해 주세요.
                         </div>
                     </div>
                 </div>
@@ -541,13 +591,13 @@
                 <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q8.</span>배송비 결제 전 예상 요금을 미리 알 수 있나요?
+                            <span class="text-postRed mr-1.5">Q.</span>불필요한 겉박스나 가격표(택) 제거도 해주나요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            네, STEP 4에 있는 <a href="https://hongsoonp.github.io/ems-calc/" target="_blank" rel="noopener noreferrer" class="text-postRed font-bold underline underline-offset-2">EMS 요금계산기</a>를 통해 국가별·무게별 예상 배송비를 간편하게 확인해 보실 수 있습니다.
+                            네, 부피 무게를 줄이고 통관 시 불편함이 없도록 요청하시면 겉박스 및 가격표·택을 깔끔하게 정리해 합포장해 드립니다.
                         </div>
                     </div>
                 </div>
@@ -556,13 +606,13 @@
                 <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                         <span class="text-sm sm:text-base font-bold text-postNavy">
-                            <span class="text-postRed mr-1.5">Q9.</span>발송 후 배송 조회는 어떻게 하나요?
+                            <span class="text-postRed mr-1.5">Q.</span>배송비 결제는 어떻게 하나요?
                         </span>
                         <i class="fa-solid fa-chevron-down faq-icon text-slate-400 text-sm shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="px-5 sm:px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            발송이 완료되면 <strong>운송장(트래킹) 번호를 카카오톡으로 안내</strong>해 드립니다. 해당 번호로 실시간 배송 현황을 조회하실 수 있으며, 수령하실 때까지 저희도 함께 챙겨드립니다.
+                            합포장 완료 후 최종 무게를 측정해 카카오톡으로 정확한 요금과 결제 방법을 안내해 드립니다.
                         </div>
                     </div>
                 </div>
@@ -571,7 +621,7 @@
 
     </main>
 
-    <!-- 6. 하단 푸터 (다크 네이비 #1D3557, 가운데 정렬) -->
+    <!-- 6. 하단 푸터 / 문의처 섹션 -->
     <footer id="contact" class="bg-postNavy text-white mt-8">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
             <div class="text-center">
@@ -580,7 +630,7 @@
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-extrabold mb-8">청송파천우체국</h2>
 
-                <!-- 중앙 정렬된 넉넉한 버튼 2개 -->
+                <!-- 중앙 정렬된 큰 버튼 2개 -->
                 <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
                     <a href="https://naver.me/FxF6gsI0" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto sm:min-w-[200px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-postNavy font-bold text-base shadow-sm transition-colors">
                         <i class="fa-regular fa-file-lines text-postRed text-lg"></i>
@@ -591,6 +641,10 @@
                         <span>카카오톡 상담 연결</span>
                     </a>
                 </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-slate-400">
+                &copy; 청송파천우체국 해외배송대행
             </div>
         </div>
     </footer>
